@@ -1,5 +1,7 @@
 # Monitor de conexões
 
+[![CI](https://github.com/Weverton-Correia/monitor-conexoes/actions/workflows/ci.yml/badge.svg)](https://github.com/Weverton-Correia/monitor-conexoes/actions/workflows/ci.yml)
+
 Script em Python que mostra, de dentro da máquina, **quais programas estão escutando portas** e **com quem cada programa está conversando**, e aponta o que merece atenção numa investigação.
 
 Completa o [verificador-portas](https://github.com/Weverton-Correia/verificador-portas): o verificador olha de fora e diz "a porta 4444 está aberta"; o monitor olha de dentro e diz "quem abriu foi o programa X, que está na pasta Downloads".
