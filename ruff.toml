@@ -1,0 +1,7 @@
+# Configuração do Ruff (linter e formatador de Python)
+line-length = 100
+
+[lint]
+# E/F: erros e pyflakes · I: ordem dos imports · UP: moderniza sintaxe
+# B: bugs prováveis (flake8-bugbear) · RUF: regras do próprio Ruff
+select = ["E", "F", "I", "UP", "B", "RUF"]

@@ -27,8 +27,9 @@ PROGRAMAS_SUSPEITOS_NA_REDE = {
 # Portas muito usadas por ferramentas de ataque e acesso remoto
 PORTAS_SUSPEITAS = {4444, 1337, 31337, 6667, 5555, 8888, 9001}
 
-# Pastas de onde programas legítimos raramente rodam
-PASTAS_SUSPEITAS = ["\\temp\\", "\\downloads\\", "\\appdata\\local\\temp\\", "/tmp/"]
+# Pastas de onde programas legítimos raramente rodam. São textos de busca,
+# não caminhos usados pelo script (por isso o nosec no aviso do Bandit).
+PASTAS_SUSPEITAS = ["\\temp\\", "\\downloads\\", "\\appdata\\local\\temp\\", "/tmp/"]  # nosec B108
 
 
 def info_do_processo(pid):
@@ -78,7 +79,9 @@ def motivos_de_alerta(conexao, nome, caminho, permitidas):
             motivos.append(f"porta {porta} é comum em ferramentas de ataque")
     elif conexao.raddr:
         if conexao.raddr.port in PORTAS_SUSPEITAS:
-            motivos.append(f"conectado na porta {conexao.raddr.port}, comum em ferramentas de ataque")
+            motivos.append(
+                f"conectado na porta {conexao.raddr.port}, comum em ferramentas de ataque"
+            )
         if nome.lower() in PROGRAMAS_SUSPEITOS_NA_REDE and eh_externo(conexao.raddr.ip):
             motivos.append(f"{nome} conversando com a internet")
     return motivos
